@@ -6,6 +6,9 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/1147109839.svg)](https://doi.org/10.5281/zenodo.23911189)
+[![Paper](https://img.shields.io/badge/paper-NAAR%209(11)-blue.svg)](https://doi.org/10.5281/zenodo.24653255)
+
+> **Published paper:** Ruhan RA, Afruz SD, Hamim MAR. *Evaluating 311 Road Triage Without Circular Labels: Rule-Based Severity Adds Little Beyond Complaint Type.* North American Academic Research, 2026; 9(11): 220–237. [doi:10.5281/zenodo.24653255](https://doi.org/10.5281/zenodo.24653255)
 
 CiviNLP Triage ranks areas of a city by where road maintenance is likely needed, from public 311 complaint records. It labels each complaint with a defect type and a rule-based severity, aggregates complaints by zip code, neighbourhood or 500 m grid cell, and ranks areas by volume, severity and complaint mix.
 
@@ -26,10 +29,11 @@ On 298,193 NYC 311 road complaints (November 2024 to November 2026, 17 test fold
 
 - **Complaint volume is hard to beat.** Counting past complaints is the best simple ranker of future volume (Spearman 0.876 by NYC zip code, 0.929 by San Francisco neighbourhood), and severity adds nothing to it.
 - **Rule-based severity adds little beyond complaint type.** For resolution time, type adds +0.112 (zip) and +0.105 (grid) on top of severity, while severity adds +0.034 (an interval including zero) and +0.006 on top of type.
-- **Against measured pavement condition**, complaint type carries what signal there is. Severity adds nothing by zip code or neighbourhood and slightly lowers a type-aware ranking by grid cell, in both cities. No ranker predicts how ratings change.
+- **Against measured pavement condition**, complaint type carries what signal there is. Severity adds nothing by zip code or neighbourhood and slightly lowers a type-aware ranking by grid cell, in both cities. No ranker predicts how ratings change in New York.
 - **The descriptor mix**, which severity compresses, ranks confirmed defects best by grid cell.
+- **San Francisco mostly repeats the New York pattern, with three differences.** Severity lowers the resolution-time ranking by neighbourhood (−0.074, 6 of 6 folds), though with only 41 neighbourhoods this is noisy: even the random ranker reaches −0.074. Severity adds a little for net rating change by grid cell (+0.023, 5 of 6). And busier grid cells have worse roads, the opposite of New York.
 
-Severity here is a fixed relabelling of two categorical fields (complaint type and descriptor), so these results test rule-based severity, not language understanding. The accompanying paper gives the full design, results and limitations.
+Severity here is a fixed relabelling of two categorical fields (complaint type and descriptor), so these results test rule-based severity, not language understanding. The [published paper](https://doi.org/10.5281/zenodo.24653255) gives the full design, results and limitations.
 
 ## Installation
 
@@ -120,7 +124,7 @@ src/civinlp/
 scripts/     Pipeline, training, rolling evaluation, simultaneous intervals,
              verdict sensitivity and agreement
 docs/        Reproducibility guide, data dictionary, label guide, verdict table
-paper/       Paper and verdict-review sheets
+paper/       Manuscript source and verdict-review sheets
 tests/       pytest suite
 ```
 
@@ -151,7 +155,7 @@ This is a decision-support prototype. It does not replace engineering judgment o
 
 - **Reporting bias.** 311 volume reflects who reports as well as where defects are, so ranking by volume can direct attention to areas that report more. Rankings are not normalised for population or road length, and fairness across areas is not evaluated.
 - **Proxy outcomes.** Future volume, resolution time and confirmed share are proxies for need. Pavement ratings measure condition directly but only for the segments inspectors rate in each window.
-- **Verdict rules.** The confirmed-defect labels come from phrase rules on templated text, cover 64% of NYC complaints, and have been checked only by the co-author who reviewed them.
+- **Verdict rules.** The confirmed-defect labels come from phrase rules on templated text, cover 64% of NYC complaints, and have been checked only by the co-author who reviewed them (Shanjana Dil Afruz).
 - **Short input.** The public 311 fields contain no citizen narrative, only short categorical text.
 - **Two cities.** The San Francisco panel has six annual folds, and the NYC severity rules mark only collapsed sidewalks as high there.
 
@@ -168,6 +172,10 @@ pytest tests/ -v --ignore=tests/test_advanced_models.py
 `tests/test_advanced_models.py` needs the transformer dependencies and a model download.
 
 ## Citation
+
+If you use the findings or the evaluation protocol, please cite the paper:
+
+> Rejuan Ahmed Ruhan, Shanjana Dil Afruz, Md. Anasur Rahaman Hamim (2026). Evaluating 311 road triage without circular labels: rule-based severity adds little beyond complaint type. *North American Academic Research*, 9(11), 220–237. https://doi.org/10.5281/zenodo.24653255
 
 If you use this software, please cite it using the metadata in [CITATION.cff](CITATION.cff). Each release is archived on Zenodo: version 1.0.0 is [doi:10.5281/zenodo.23911190](https://doi.org/10.5281/zenodo.23911190), and [doi:10.5281/zenodo.23911189](https://doi.org/10.5281/zenodo.23911189) always points to the latest version. The evaluation results behind the paper are archived separately as [doi:10.5281/zenodo.23915186](https://doi.org/10.5281/zenodo.23915186).
 

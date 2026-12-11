@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this software, please cite it as below. To cite the findings or the evaluation protocol, cite the paper given under preferred-citation."
 title: "CiviNLP Triage: Out-of-Time Evaluation of 311 Road-Maintenance Triage"
 type: software
 authors:
@@ -30,3 +30,22 @@ abstract: >-
   rankings only on later outcomes the labelling rules never see: future
   complaint volume, resolution time, agency-confirmed defects and street
   pavement ratings. Applied to NYC and San Francisco data.
+preferred-citation:
+  type: article
+  title: "Evaluating 311 Road Triage Without Circular Labels: Rule-Based Severity Adds Little Beyond Complaint Type"
+  authors:
+    - family-names: "Ruhan"
+      given-names: "Rejuan Ahmed"
+    - family-names: "Afruz"
+      given-names: "Shanjana Dil"
+    - family-names: "Hamim"
+      given-names: "Md. Anasur Rahaman"
+  journal: "North American Academic Research"
+  volume: 9
+  issue: 11
+  start: 220
+  end: 237
+  year: 2026
+  month: 11
+  doi: "10.5281/zenodo.24653255"
+  url: "https://doi.org/10.5281/zenodo.24653255"

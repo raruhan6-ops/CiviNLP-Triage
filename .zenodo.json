@@ -1,0 +1,35 @@
+{
+  "title": "CiviNLP Triage: Out-of-Time Evaluation of 311 Road-Maintenance Triage",
+  "upload_type": "software",
+  "description": "<p>A reproducible pipeline that ranks city areas for road maintenance from 311 complaint records, and an out-of-time protocol that grades those rankings only on later outcomes the labelling rules never see: future complaint volume, resolution time, agency-confirmed defects and street pavement ratings. Applied to NYC and San Francisco data.</p><p>This is the code behind the paper: Ruhan RA, Afruz SD, Hamim MAR. Evaluating 311 Road Triage Without Circular Labels: Rule-Based Severity Adds Little Beyond Complaint Type. North American Academic Research, 2026; 9(11): 220-237. doi:10.5281/zenodo.24653255</p><p>The datasets are public and are downloaded by the pipeline; they are not redistributed.</p>",
+  "creators": [
+    {
+      "name": "Ruhan, Rejuan Ahmed",
+      "affiliation": "School of Computer and Artificial Intelligence, Zhengzhou University, Henan, China"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "311 complaints",
+    "road maintenance",
+    "evaluation",
+    "weak supervision",
+    "pavement condition",
+    "decision support"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24653255",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23915186",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    }
+  ]
+}
